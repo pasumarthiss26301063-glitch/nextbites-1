@@ -1,69 +1,61 @@
-import Image from "next/image";
+import RecipeCard from "./components/RecipeCard";
+import { recipes } from "./data/recipes";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <section className="hero">
+        <div className="hero-inner">
+          <div className="eyebrow"><span className="eyebrow-dot" /> GOOD FOOD, GOOD MOOD</div>
+          <h1>Your next favorite<br /><em>starts here.</em></h1>
+          <p className="hero-copy">
+            Discover feel-good recipes made for real life. Simple ingredients,
+            big flavors, and a little inspiration for every day.
           </p>
+          <a className="hero-button" href="#recipes">Find your next bite <span>↓</span></a>
+          <div className="hero-note"><span>✳</span> A little joy in every recipe</div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="hero-art" aria-label="Fresh meal inspiration">
+          <div className="hero-photo hero-photo-main">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&q=90" alt="Fresh colorful meal in a bowl" />
+          </div>
+          <div className="hero-photo hero-photo-small">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=85" alt="Fresh ingredients and salad" />
+          </div>
+          <div className="floating-sticker"><span>♥</span><br />made with<br />love</div>
+          <div className="hero-orbit">FRESH IDEAS · EVERY DAY · FRESH IDEAS ·</div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="recipes-section" id="recipes">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow"><span className="eyebrow-dot" /> THE GOOD STUFF</div>
+            <h2>What sounds <em>delicious?</em></h2>
+            <p className="section-copy">A few of our current favorites, picked just for your table.</p>
+          </div>
+          <span className="recipe-count">{recipes.length} recipes to try <span>✳</span></span>
+        </div>
+        <div className="recipe-grid">
+          {recipes.map((recipe) => (
+            <RecipeCard key={recipe.id} recipe={recipe} />
+          ))}
+        </div>
+      </section>
+
+      <section className="about-strip" id="about">
+        <span className="about-spark">✳</span>
+        <p>Good food doesn’t have to be complicated. <em>Let’s make something lovely.</em></p>
+        <a href="#recipes">Back to recipes ↑</a>
+      </section>
+      <footer className="footer">
+        <LinkBrand />
+        <span>Made for hungry hearts. © 2026 NextBites.</span>
+      </footer>
+    </main>
   );
+}
+
+function LinkBrand() {
+  return <a className="brand footer-brand" href="#"><span className="brand-mark">N</span><span>next<span className="brand-accent">bites</span></span></a>;
 }
