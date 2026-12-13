@@ -7,12 +7,20 @@ type RecipeCardProps = {
 
 export default function RecipeCard({ recipe }: RecipeCardProps) {
   return (
-    <Link href={`/recipe/${recipe.id}`} className="recipe-card-link" aria-label={`View recipe: ${recipe.title}`}>
+    <Link
+      href={`/recipe/${recipe.id}`}
+      style={{ textDecoration: "none", color: "inherit" }}
+    >
       <article className="recipe-card">
         <div className="recipe-image-wrap">
-          <img className="recipe-image" src={recipe.image} alt={recipe.title} />
+          <img
+            className="recipe-image"
+            src={recipe.image}
+            alt={recipe.title}
+          />
           <span className="recipe-category">{recipe.category}</span>
         </div>
+
         <div className="recipe-card-content">
           <div className="recipe-meta">
             <span>◷ {recipe.minutes} min</span>

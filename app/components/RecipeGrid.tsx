@@ -4,44 +4,38 @@ import { useState } from "react";
 import type { Recipe } from "../data/recipes";
 import RecipeCard from "./RecipeCard";
 
-type RecipeGridProps = {
-  recipes: Recipe[];
-};
-
-export default function RecipeGrid({ recipes }: RecipeGridProps) {
+export default function RecipeGrid({ recipes }: { recipes: Recipe[] }) {
   const [search, setSearch] = useState("");
 
-  const filteredRecipes = recipes.filter((recipe) => {
-    const query = search.trim().toLowerCase();
-    return (
-      recipe.title.toLowerCase().includes(query) ||
-      recipe.cuisine.toLowerCase().includes(query)
-    );
-  });
+  const filteredRecipes = recipes.filter((recipe) =>
+    `${recipe.title} ${recipe.cuisine}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
 
   return (
-    <>
-      <div className="recipe-search">
-        <label className="sr-only" htmlFor="recipe-search-input">Search recipes</label>
-        <span aria-hidden="true">⌕</span>
+    <div>
+      <div style={{ margin: "25px 0", maxWidth: "500px" }}>
         <input
-          id="recipe-search-input"
           type="search"
+          placeholder="🔍 Search recipes by name or cuisine..."
           value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search recipes by name or cuisine..."
+          onChange={(e) => setSearch(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "16px 20px",
+            border: "1px solid #d9dfd3",
+            borderRadius: "12px",
+            fontSize: "16px",
+            background: "#fff",
+            color: "#252820",
+            outline: "none"
+          }}
         />
-        {search && (
-          <button type="button" className="clear-search" onClick={() => setSearch("")}>
-            Clear
-          </button>
-        )}
       </div>
-      <p className="search-results" aria-live="polite">
-        {search.trim()
-          ? `${filteredRecipes.length} recipe${filteredRecipes.length === 1 ? "" : "s"} found`
-          : `Showing all ${recipes.length} recipes`}
-      </p>
+
+      <p>{filteredRecipes.length} recipes found</p>
+
       {filteredRecipes.length > 0 ? (
         <div className="recipe-grid">
           {filteredRecipes.map((recipe) => (
@@ -49,13 +43,8 @@ export default function RecipeGrid({ recipes }: RecipeGridProps) {
           ))}
         </div>
       ) : (
-        <div className="no-recipes">
-          <span aria-hidden="true">🥑</span>
-          <h3>No recipes match “{search}”</h3>
-          <p>Try another recipe name or cuisine.</p>
-          <button type="button" onClick={() => setSearch("")}>Show all recipes</button>
-        </div>
+        <p>No recipes found. Try another search!</p>
       )}
-    </>
+    </div>
   );
 }
