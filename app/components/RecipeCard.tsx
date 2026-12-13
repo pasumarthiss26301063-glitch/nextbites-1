@@ -1,5 +1,4 @@
-"use client";
-
+import Link from "next/link";
 import type { Recipe } from "../data/recipes";
 
 type RecipeCardProps = {
@@ -8,24 +7,25 @@ type RecipeCardProps = {
 
 export default function RecipeCard({ recipe }: RecipeCardProps) {
   return (
-    <article className="recipe-card">
-      <div className="recipe-image-wrap">
-        {/* Remote image URLs are used here so the cards work without image configuration. */}
-        <img className="recipe-image" src={recipe.image} alt={recipe.title} />
-        <span className="recipe-category">{recipe.category}</span>
-      </div>
-      <div className="recipe-card-content">
-        <div className="recipe-meta">
-          <span>◷ {recipe.minutes} min</span>
-          <span>{recipe.difficulty}</span>
+    <Link href={`/recipe/${recipe.id}`} className="recipe-card-link" aria-label={`View recipe: ${recipe.title}`}>
+      <article className="recipe-card">
+        <div className="recipe-image-wrap">
+          <img className="recipe-image" src={recipe.image} alt={recipe.title} />
+          <span className="recipe-category">{recipe.category}</span>
         </div>
-        <h3>{recipe.title}</h3>
-        <p>{recipe.description}</p>
-        <div className="recipe-card-footer">
-          <span className="cuisine">{recipe.cuisine} cuisine</span>
-          <span className="card-arrow" aria-hidden="true">↗</span>
+        <div className="recipe-card-content">
+          <div className="recipe-meta">
+            <span>◷ {recipe.minutes} min</span>
+            <span>{recipe.difficulty}</span>
+          </div>
+          <h3>{recipe.title}</h3>
+          <p>{recipe.description}</p>
+          <div className="recipe-card-footer">
+            <span className="cuisine">{recipe.cuisine} cuisine</span>
+            <span className="card-arrow" aria-hidden="true">↗</span>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </Link>
   );
 }
