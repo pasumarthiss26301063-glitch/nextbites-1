@@ -1,4 +1,4 @@
-import RecipeCard from "./components/RecipeCard";
+import RecipeGrid from "./components/RecipeGrid";
 import { recipes } from "./data/recipes";
 
 export default function Home() {
@@ -36,11 +36,7 @@ export default function Home() {
           </div>
           <span className="recipe-count">{recipes.length} recipes to try <span>✳</span></span>
         </div>
-        <div className="recipe-grid">
-          {recipes.map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} />
-          ))}
-        </div>
+        <RecipeGrid recipes={recipes} />
       </section>
 
       <section className="about-strip" id="about">
@@ -49,13 +45,9 @@ export default function Home() {
         <a href="#recipes">Back to recipes ↑</a>
       </section>
       <footer className="footer">
-        <LinkBrand />
+        <a className="brand footer-brand" href="#"><span className="brand-mark">N</span><span>next<span className="brand-accent">bites</span></span></a>
         <span>Made for hungry hearts. © 2026 NextBites.</span>
       </footer>
     </main>
   );
-}
-
-function LinkBrand() {
-  return <a className="brand footer-brand" href="#"><span className="brand-mark">N</span><span>next<span className="brand-accent">bites</span></span></a>;
 }
