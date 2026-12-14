@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { recipes, getRecipe } from "../../data/recipes";
 import { notFound } from "next/navigation";
+import { recipes, getRecipe } from "../../data/recipes";
 
-export function generateStaticParams() {
+export function generateStaticParams(): { id: string }[] {
   return recipes.map((recipe) => ({
     id: recipe.id,
   }));
@@ -18,6 +18,7 @@ async function RecipeDetails({
   const { id } = await params;
   const recipe = getRecipe(id);
 
+  // Unknown recipe IDs must render the app's custom 404 page.
   if (!recipe) {
     notFound();
   }
